@@ -1,0 +1,21 @@
+# colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# recorded bags are large: share them outside git
+bags/*
+!bags/README.md
+
+# editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

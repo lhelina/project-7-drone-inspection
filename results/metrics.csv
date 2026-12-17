@@ -1,0 +1,8 @@
+run_id,date,scenario,world,wind,controller,tags_captured,tags_total,captured_ids,missed_ids,rms_tracking_error_m,max_tracking_error_m,min_clearance_m,time_inside_safety_s,safety_ok,flight_time_s,mission_complete,end_reason,success
+20261217-184616_dev_baseline,2026-12-17T18:48:18,dev,inspection_world,False,baseline,6,6,0 1 2 3 4 5,,0.733,1.126,2.989,3.7,False,91.3,True,mission_complete,False
+20261217-184823_wind_baseline,2026-12-17T18:50:40,wind,wind_turbine,True,baseline,1,6,2,0 1 3 4 5,0.894,1.678,2.583,7.39,False,91.3,True,mission_complete,False
+20261217-185045_pier_baseline,2026-12-17T18:52:44,pier,bridge_pier,False,baseline,6,6,10 11 12 13 14 15,,0.71,1.155,1.915,20.14,False,88.1,True,mission_complete,False
+20261217-185249_moved_baseline,2026-12-17T18:55:41,moved,moved_tags,False,baseline,6,6,0 1 2 3 4 5,,0.738,1.113,2.853,4.94,False,103.2,True,mission_complete,False
+20261217-190416_dev_baseline,2026-12-17T19:07:44,dev,inspection_world,False,baseline,6,6,0 1 2 3 4 5,,0.733,1.125,2.989,3.71,False,91.3,True,mission_complete,False
+20261217-191719_dev_baseline,2026-12-17T19:19:41,dev,inspection_world,False,baseline,6,6,0 1 2 3 4 5,,0.733,1.125,2.989,3.68,False,91.3,True,mission_complete,False
+20261217-193117_pier_baseline,2026-12-17T19:34:14,pier,bridge_pier,False,baseline,6,6,10 11 12 13 14 15,,0.709,1.155,1.915,20.14,False,88.1,True,mission_complete,False

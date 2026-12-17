@@ -1,0 +1,7 @@
+id,captured,t_capture,standoff_x,standoff_y,standoff_z,capture_hold_dist_m,capture_centre_px,frames_seen,best_hold_dist_m,best_centre_px_within_hold,longest_hold_s
+0,True,7.98,6.0,0.0,4.06,0.201,6.5,78,0.059,6.5,1.52
+1,True,20.19,3.0,5.196,6.46,0.2,1.0,64,0.197,1.0,1.52
+2,True,31.67,-3.0,5.196,8.86,0.2,1.0,61,0.197,1.0,1.52
+3,True,43.09,-6.0,0.0,11.26,0.199,1.0,68,0.197,1.0,1.52
+4,True,54.57,-3.0,-5.196,13.66,0.2,1.0,64,0.197,1.0,1.52
+5,True,66.12,3.0,-5.196,16.06,0.2,1.0,57,0.197,1.0,1.52

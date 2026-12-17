@@ -1,0 +1,6 @@
+# Keep Linux line endings even when committing from Windows,
+# otherwise "#!/usr/bin/env python3\r" breaks the scripts on Ubuntu.
+* text=auto eol=lf
+*.png binary
+*.mcap binary
+*.db3 binary

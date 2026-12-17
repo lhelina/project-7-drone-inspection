@@ -1,0 +1,7 @@
+id,captured,t_capture,standoff_x,standoff_y,standoff_z,capture_hold_dist_m,capture_centre_px,frames_seen,best_hold_dist_m,best_centre_px_within_hold,longest_hold_s
+0,False,,6.0,0.0,4.06,nan,nan,193,0.296,inf,0.0
+1,False,,3.0,5.196,6.46,nan,nan,219,0.063,23.2,1.06
+2,True,31.64,-3.0,5.196,8.86,0.076,23.6,56,0.071,10.9,1.52
+3,False,,-6.0,0.0,11.26,nan,nan,137,0.252,inf,0.0
+4,False,,-3.0,-5.196,13.66,nan,nan,121,0.567,inf,0.0
+5,False,,3.0,-5.196,16.06,nan,nan,132,0.37,inf,0.0

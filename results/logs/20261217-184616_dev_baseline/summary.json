@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "run_id": "20261217-184616_dev_baseline",
+    "date": "2026-12-17T18:48:18",
+    "scenario": "dev",
+    "world": "inspection_world",
+    "wind": false,
+    "controller": "baseline",
+    "tags_captured": 6,
+    "tags_total": 6,
+    "captured_ids": "0 1 2 3 4 5",
+    "missed_ids": "",
+    "rms_tracking_error_m": 0.733,
+    "max_tracking_error_m": 1.126,
+    "min_clearance_m": 2.989,
+    "time_inside_safety_s": 3.7,
+    "safety_ok": false,
+    "flight_time_s": 91.3,
+    "mission_complete": true,
+    "end_reason": "mission_complete",
+    "success": false
+  },
+  "rules": {
+    "safety_distance": 3.0,
+    "standoff_distance": 4.0,
+    "hold_tolerance": 0.25,
+    "centre_tolerance_px": 40,
+    "hold_time": 1.5
+  },
+  "detector": "opencv-aruco"
+}

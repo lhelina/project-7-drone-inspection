@@ -1,0 +1,12 @@
+# Python packages used by the nodes and scripts.
+# ROS 2 Jazzy, Gazebo Harmonic and ros_gz come from apt (see README).
+#
+# On Ubuntu 24.04 prefer the apt versions of the first four:
+#   sudo apt install python3-numpy python3-yaml python3-opencv python3-matplotlib
+# and install pupil-apriltags with pip:
+#   pip install --user --break-system-packages pupil-apriltags
+numpy<2          # ROS 2 Jazzy and apt OpenCV are built against NumPy 1.x
+PyYAML
+opencv-python
+matplotlib
+pupil-apriltags

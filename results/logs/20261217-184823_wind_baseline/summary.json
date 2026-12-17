@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "run_id": "20261217-184823_wind_baseline",
+    "date": "2026-12-17T18:50:40",
+    "scenario": "wind",
+    "world": "wind_turbine",
+    "wind": true,
+    "controller": "baseline",
+    "tags_captured": 1,
+    "tags_total": 6,
+    "captured_ids": "2",
+    "missed_ids": "0 1 3 4 5",
+    "rms_tracking_error_m": 0.894,
+    "max_tracking_error_m": 1.678,
+    "min_clearance_m": 2.583,
+    "time_inside_safety_s": 7.39,
+    "safety_ok": false,
+    "flight_time_s": 91.3,
+    "mission_complete": true,
+    "end_reason": "mission_complete",
+    "success": false
+  },
+  "rules": {
+    "safety_distance": 3.0,
+    "standoff_distance": 4.0,
+    "hold_tolerance": 0.25,
+    "centre_tolerance_px": 40,
+    "hold_time": 1.5
+  },
+  "detector": "opencv-aruco"
+}

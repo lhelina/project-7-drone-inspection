@@ -1,0 +1,107 @@
+# Single source of truth for every inspection world (Member 1, M1.1).
+#
+#   * generate_worlds.py turns this file into the SDF worlds and models.
+#   * run_baseline.py and run_evaluation.py read it for the tag positions,
+#     standoff points and safety rules.
+# If you change anything here, regenerate the worlds:
+#   ros2 run inspection_world generate_worlds
+#
+# Frames and units: world frame is ENU (+x East, +y North, +z Up), SI units,
+# angles in degrees in this file only (converted to radians in code).
+
+common:
+  safety_distance: 3.0        # m, minimum clearance from the structure surface
+  standoff_distance: 4.0      # m, drone base_link to tag surface while capturing
+  hold_tolerance: 0.25        # m, max distance from the standoff point
+  centre_tolerance_px: 40     # px, tag centre to image centre, each axis
+  hold_time: 1.5              # s, all capture conditions held continuously
+  tag_family: tag36h11
+  tag_size: 1.0               # m, edge of the black square (8 of the 10 cells)
+  # Front camera on the X500, base_link -> camera_link (FLU, metres).
+  # The standoff point is 0.06 m above the tag centre so the camera
+  # (0.06 m below base_link) looks straight at the tag.
+  camera_offset: [0.20, 0.0, -0.06]
+  camera:
+    width: 640
+    height: 480
+    horizontal_fov: 1.2       # rad
+    rate: 15.0                # Hz
+  drone:
+    model_name: x500
+    spawn: [8.0, 0.0, 0.25]   # m, base_link on the ground, east of the structure
+    spawn_yaw_deg: 180.0      # facing the structure (-x)
+  wind:                       # used when a world (or --wind) enables wind
+    mean_speed: 4.0           # m/s
+    direction_deg: 90.0       # direction the air moves TOWARDS, ENU (90 = north)
+    gust_amplitude: 2.0       # m/s
+    gust_period: 7.0          # s, slowest gust component
+    drag_area: 0.15           # m^2, Cd*A of the X500
+    air_density: 1.225        # kg/m^3
+    seed: 7
+
+# Wind turbine tower used for development: 6 tags, 60 deg apart,
+# staggered from 4 m to 16 m.
+tower_structure: &tower
+  type: cylinder
+  radius: 2.0
+  height: 20.0
+
+tower_tags: &tower_tags
+  - {id: 0, angle_deg: 0,   z: 4.0}
+  - {id: 1, angle_deg: 60,  z: 6.4}
+  - {id: 2, angle_deg: 120, z: 8.8}
+  - {id: 3, angle_deg: 180, z: 11.2}
+  - {id: 4, angle_deg: 240, z: 13.6}
+  - {id: 5, angle_deg: 300, z: 16.0}
+
+worlds:
+  inspection_world:
+    description: Development world, wind turbine tower, calm air
+    structure: *tower
+    structure_model: inspection_structure   # uses models/inspection_structure
+    tags: *tower_tags
+    wind: false
+
+  wind_turbine:
+    description: Test, same tower with gusty wind (ApplyLinkWrench)
+    structure: *tower
+    structure_model: inspection_structure
+    tags: *tower_tags
+    wind: true
+
+  bridge_pier:
+    description: Test, unseen rectangular concrete bridge pier (4 m x 2 m x 18 m)
+    structure:
+      type: box
+      size_x: 4.0
+      size_y: 2.0
+      height: 18.0
+    # face: which flat face (+x, +y, -x, -y); offset: m along the face,
+    # measured to the viewer's right when looking at the face.
+    tags:
+      - {id: 10, face: "+x", offset: 0.0,  z: 5.0}
+      - {id: 11, face: "+y", offset: -1.0, z: 9.0}
+      - {id: 12, face: "+y", offset: 1.0,  z: 13.0}
+      - {id: 13, face: "-x", offset: 0.0,  z: 16.0}
+      - {id: 14, face: "-y", offset: -1.0, z: 11.0}
+      - {id: 15, face: "-y", offset: 1.0,  z: 6.0}
+    wind: false
+
+  moved_tags:
+    description: Test, same tower but every tag moved
+    structure: *tower
+    tags:
+      - {id: 0, angle_deg: 20,  z: 14.0}
+      - {id: 1, angle_deg: 75,  z: 5.0}
+      - {id: 2, angle_deg: 140, z: 10.5}
+      - {id: 3, angle_deg: 200, z: 16.0}
+      - {id: 4, angle_deg: 255, z: 7.5}
+      - {id: 5, angle_deg: 315, z: 4.5}
+    wind: false
+
+# Evaluation scenarios: development plus the three tests in the assignment.
+scenarios:
+  dev:   {world: inspection_world}
+  wind:  {world: wind_turbine}
+  pier:  {world: bridge_pier}
+  moved: {world: moved_tags}
