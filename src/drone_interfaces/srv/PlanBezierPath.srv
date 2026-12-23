@@ -1,0 +1,9 @@
+geometry_msgs/Point start
+geometry_msgs/Point[] waypoints
+float64 clearance
+float64 duration
+---
+geometry_msgs/PoseStamped[] path
+float64 length
+bool success
+string message

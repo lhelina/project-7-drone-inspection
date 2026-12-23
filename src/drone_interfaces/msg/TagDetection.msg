@@ -1,0 +1,9 @@
+std_msgs/Header header
+int32 tag_id
+float32 center_x
+float32 center_y
+float32 offset_x
+float32 offset_y
+float32 range
+geometry_msgs/Pose pose
+bool valid
